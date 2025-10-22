@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Karthik</title>
+<style>
+:root {
+  --bg: #020512;
+  --accent: #00ffd5;
+  font-family: 'Roboto Mono', monospace;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #e6fff9;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Moving futuristic grid background */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(90deg, rgba(0,255,213,0.08) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(0,255,213,0.08) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: moveGrid 20s linear infinite;
+  z-index: 0;
+}
+@keyframes moveGrid {
+  0% {background-position: 0 0, 0 0;}
+  100% {background-position: 100px 100px, 100px 100px;}
+}
+
+.terminal {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(0,255,213,0.1);
+  border-radius: 12px;
+  padding: 24px;
+  width: min(880px, 94vw);
+  max-height: 90vh;          /* Limit height */
+  overflow-y: auto;          /* Enable scrolling */
+  box-shadow: 0 0 25px rgba(0,255,213,0.2), 0 0 40px rgba(0,255,213,0.05);
+  z-index: 1;
+  animation: neonGlow 4s ease-in-out infinite;
+}
+@keyframes neonGlow {
+  0%,100% { box-shadow: 0 0 25px rgba(0,255,213,0.2), 0 0 40px rgba(0,255,213,0.05);}
+  50% { box-shadow: 0 0 40px rgba(0,255,213,0.5), 0 0 80px rgba(0,255,213,0.1);}
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.45;
+  font-size: 15px;
+  text-shadow: 0 0 5px rgba(0,255,213,0.2);
+}
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 18px;
+  background: var(--accent);
+  margin-left: 6px;
+  vertical-align: middle;
+  border-radius: 2px;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {50%{opacity:0}}
+
+.flicker {
+  animation: flicker 0.2s infinite;
+}
+@keyframes flicker {
+  0% {opacity: 0.9;}
+  50% {opacity: 0.6;}
+  100% {opacity: 1;}
+}
+
+.final {
+  margin-top: 20px;
+  text-align: center;
+  display: none;
+  animation: fadeIn 2s ease-in forwards;
+}
+@keyframes fadeIn {from {opacity: 0; transform: scale(0.9);} to {opacity: 1; transform: scale(1);}}
+.final h2 {
+  color: var(--accent);
+  text-shadow: 0 0 15px rgba(0,255,213,0.5);
+  font-size: 22px;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {0%,100%{opacity:1}50%{opacity:0.6}}
+.final pre {
+  color: rgba(255,255,255,0.9);
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.overlay button {
+  margin-top: 20px;
+  background: var(--accent);
+  color: #001010;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.overlay button:hover {
+  box-shadow: 0 0 15px var(--accent);
+}
+
+.confetti {
+  position: fixed;
+  top: 0; left: 0;
+  border-radius: 50%;
+  opacity: .8;
+  animation: fall 3s linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay">
+  <h2>🚀 Launch Birthday Program</h2>
+  <button onclick="startProgram()">▶️ Start</button>
+</div>
+
+<div class="terminal" id="terminal" style="display:none;">
+  <pre id="output"></pre>
+  <div class="final" id="final">
+    <h2>🎉 Happy Birthday, Karthik! 🎂</h2>
+    <pre id="finalOutput"></pre>
+  </div>
+</div>
+
+<audio id="bgm" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const lines = [
+  '[boot] Power core: OK',
+  '[boot] Checking happiness module...',
+  'Initializing wish-processor v4.2',
+  'Loading modules: cake.exe, confetti.sys, laughter.dll',
+  'Establishing friendship-socket -> connected',
+  'Compiling memories.o  ...  100%',
+  'Optimizing jokes cache… done',
+  'Injecting surprise payload…',
+  'Running ./birthday_wish --target=Karthik --mode=FESTIVE',
+  'Execution complete ✔'
+];
+
+async function typeLine(line) {
+  const output = document.getElementById('output');
+  const div = document.createElement('div');
+  const cursor = document.createElement('span');
+  cursor.classList.add('cursor');
+  div.classList.add('flicker');
+  div.appendChild(cursor);
+  output.appendChild(div);
+
+  for (let i = 0; i < line.length; i++) {
+    cursor.insertAdjacentText('beforebegin', line[i]);
+    
+    // smooth scroll as each character types
+    output.scrollTop = output.scrollHeight;
+
+    await new Promise(r => setTimeout(r, 40 + Math.random()*40));
+  }
+
+  cursor.remove();
+  div.classList.remove('flicker');
+  output.appendChild(document.createTextNode('\n'));
+
+  // ensure scroll is at bottom after line finishes
+  output.scrollTop = output.scrollHeight;
+
+  await new Promise(r => setTimeout(r, 150));
+}
+
+
+function confettiBurst(count=60) {
+  for(let i=0;i<count;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    c.style.width=c.style.height=(5+Math.random()*8)+'px';
+    c.style.animationDuration=(2+Math.random()*2)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+async function showFinalMessage() {
+  const finalLines = [
+    "=== Birthday Log ===",
+    "🎁 Gifts module: Delivered successfully",
+    "🎂 Cake.exe: Activated",
+    "🎈 Balloons.sys: Floating",
+    "😂 Laughter.dll: Running",
+    "💌 Personal message: Karthik, may your year ahead be epic, glitch-free, and full of adventures!",
+    "🚀 Friendship-socket: Always ON",
+    "===================",
+    "From Your ______"
+  ];
+
+  const finalOutput = document.getElementById("finalOutput");
+
+  for (let line of finalLines) {
+    const div = document.createElement('div');
+    div.classList.add('flicker');
+    finalOutput.appendChild(div);
+
+    for (let i = 0; i < line.length; i++) {
+      div.insertAdjacentText('beforeend', line[i]);
+
+      // smooth scroll while typing each character
+      finalOutput.scrollTop = finalOutput.scrollHeight;
+
+      await new Promise(r => setTimeout(r, 40 + Math.random()*30));
+    }
+
+    finalOutput.appendChild(document.createTextNode('\n'));
+
+    // scroll to bottom after each line
+    finalOutput.scrollTop = finalOutput.scrollHeight;
+
+    await new Promise(r => setTimeout(r, 150));
+  }
+}
+
+
+async function bootSequence() {
+  for (let l of lines) await typeLine(l);
+  document.getElementById('final').style.display='block';
+  confettiBurst();
+  setTimeout(()=>confettiBurst(40),2000);
+  setTimeout(()=>confettiBurst(60),4000);
+  await showFinalMessage();
+}
+
+function fadeInAudio(audio) {
+  audio.volume = 0;
+  audio.play().catch(()=>{});
+  let v=0;
+  const fade=setInterval(()=>{
+    if(v<0.5){v+=0.01;audio.volume=v;}else clearInterval(fade);
+  },100);
+}
+
+function startProgram() {
+  document.getElementById('overlay').style.display='none';
+  document.getElementById('terminal').style.display='block';
+  const bgm=document.getElementById('bgm');
+  fadeInAudio(bgm);
+  bootSequence();
+}
+</script>
+</body>
+</html>
